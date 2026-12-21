@@ -27,7 +27,6 @@ subprojects {
     }
 
     repositories {
-        mavenLocal()
         mavenCentral()
         maven("https://repo.papermc.io/repository/maven-public/")
         maven("https://repo.dmulloy2.net/repository/public/")
@@ -90,19 +89,6 @@ subprojects {
             create<MavenPublication>("mavenJava") {
                 from(components["java"])
                 artifactId = project.name
-            }
-        }
-        repositories {
-            val token = providers.environmentVariable("GITHUB_TOKEN")
-            if (token.isPresent) {
-                maven {
-                    name = "GitHubPackages"
-                    url = uri("https://maven.pkg.github.com/TavallStudios/MCRSpeedrun")
-                    credentials {
-                        username = providers.environmentVariable("GITHUB_ACTOR").orNull
-                        password = token.get()
-                    }
-                }
             }
         }
     }
